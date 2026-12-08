@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מאתר">
+<meta name="theme-color" content="#2F5BFF">
+<title>מאתר</title>
+<meta name="claude:search" content="כלי חכם לאיתור חפצים, צבעים, צורות, אורות וכיתובים בתמונות בעברית, עם ניתוח ויזואלי והקראה קולית.">
+<style>
+:root{box-sizing:border-box;--bg:#EEF1F6;--card:#fff;--tx:#0B1220;--mu:#5A6578;--bd:#D5DCE8;--ac:#2F5BFF;--acs:#E4EBFF;--er:#C0262D;--ok:#15803D;--on:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0F1A;--card:#121A29;--tx:#E8EDF7;--mu:#8D9AB3;--bd:#232E45;--ac:#6C8CFF;--acs:#1A2547;--er:#FF8A8F;--ok:#4ADE80;--on:#0A0F1A}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;padding:16px;max-width:560px;margin-inline:auto}
+h1{font-size:28px;font-weight:800;letter-spacing:-.5px;margin:0 0 4px}
+.sub{color:var(--mu);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px}
+.step{font-size:13px;font-weight:700;color:var(--mu);margin:0 0 8px}
+video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover;display:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button,.fb{font:inherit;font-size:15px;padding:10px 16px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s ease,opacity .15s ease}
+button:active,.fb:active{transform:scale(.98)}
+.p{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
+.sw{display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px;font-size:14px}
+.sw input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:99px;background:var(--bd);position:relative;flex:none;cursor:pointer;margin:0;transition:background .2s}
+.sw input::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.sw input:checked{background:var(--ac)}
+.sw input:checked::after{inset-inline-start:21px}
+.lastq{font-weight:700;font-size:15px;color:var(--tx)}
+.lastd{white-space:pre-wrap;margin-top:6px}
+button:disabled{opacity:.5;cursor:not-allowed}
+input[type=text]{font:inherit;width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);min-height:44px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--acs);color:var(--tx);border:1px solid transparent;cursor:pointer;min-height:32px}
+#th{display:flex;gap:6px;overflow-x:auto;padding-top:10px}
+#th .t{position:relative;flex:none;width:68px;height:68px;cursor:pointer}
+#th img{width:68px;height:68px;object-fit:cover;border-radius:8px;display:block}
+#th .bl{position:absolute;bottom:0;inset-inline:0;font-size:11px;text-align:center;background:var(--er);color:#fff;border-radius:0 0 8px 8px}
+#th .ok{background:var(--ok);color:#fff}
+.msg{font-size:14px;color:var(--mu);margin-top:8px}
+.err{color:var(--er)}
+.res{background:var(--acs);border-radius:14px;padding:14px;margin-top:12px}
+.wrap{position:relative;margin-top:8px;line-height:0;overflow:hidden;border-radius:10px}
+.wrap img{width:100%;border-radius:10px;display:block}
+.bx{position:absolute;border:3px solid #FF4D2E;border-radius:8px;box-shadow:0 0 0 2000px rgba(0,0,0,.38);pointer-events:none}
+.alt{font-size:13px;color:var(--mu);margin-top:8px}
+.zoom{margin-top:10px}.zoom img{width:100%;border-radius:10px;display:block}
+.det{margin-top:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:14px}
+.det .k{color:var(--mu);font-size:12px;margin-top:6px}
+.det .k:first-child{margin-top:0}
+.det .vv{font-weight:600}
+.pg{height:6px;background:var(--bd);border-radius:99px;overflow:hidden;margin-top:8px;display:none}.pg>div{height:100%;width:0;background:var(--ac);transition:width .2s}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px;min-height:32px}.ck input{width:20px;height:20px}
+</style>
+</head>
+<body>
+<h1>מאתר</h1>
+<p class="sub">פועל כולו במכשיר בעברית. מזהה חפצים, צבעים, צורות, אורות וכיתובים – בלי חשבון ובלי שליחת תמונות החוצה.</p>
+
+<div class="card">
+<p class="step">פרטיות ושפה</p>
+<label class="sw"><input type="checkbox" id="auto"><span>מחק תמונות אוטומטית אחרי כל חיפוש, ואל תשמור אותן במכשיר</span></label>
+<label class="ck"><input type="checkbox" id="speak" checked><span>הקרא תוצאות בקול בעברית (כאשר נתמך במכשיר)</span></label>
+<div class="row"><button id="wipe">מחק תמונות עכשיו</button><button id="stopSpeak">השתק קול</button></div>
+<div class="msg" id="mp">הכול נשאר במכשיר. רק קבצי המודל יורדים בפעם הראשונה.</div>
+</div>
+
+<div class="card">
+<p class="step">שלב 1 · צילום או העלאה</p>
+<video id="v" playsinline muted></video>
+<div class="row">
+<button id="cam" class="p">מצלמה חיה</button>
+<label class="fb">צלם תמונה<input id="shot" type="file" accept="image/*" capture="environment" hidden></label>
+<label class="fb">מהגלריה<input id="file" type="file" accept="image/*" multiple hidden></label>
+<button id="flip" style="display:none">החלף מצלמה</button>
+<button id="snap" style="display:none">צלם</button>
+<button id="scan" style="display:none">סריקה אוטומטית</button>
+</div>
+<div id="th"></div>
+<div id="m1" class="msg">לדיוק מרבי: צלם בתאורה טובה, מקרוב ובחדות, והימנע מתנועה מהירה.</div>
+<div class="row"><button id="clr" style="display:none">נקה הכל</button></div>
+</div>
+
+<div class="card">
+<p class="step">שלב 2 · חיפוש חכם (חפץ, צבע, צורה, אור או כיתוב)</p>
+<input id="q" type="text" placeholder="למשל: מנורה כחולה, עיגול אדום, אור, מפתחות, שלט…" aria-label="מה לחפש">
+<div class="chips" aria-label="חיפושים מהירים">
+<button type="button" class="chip" data-q="אור">אור / נורה</button>
+<button type="button" class="chip" data-q="צבע אדום">צבע אדום</button>
+<button type="button" class="chip" data-q="צבע כחול">צבע כחול</button>
+<button type="button" class="chip" data-q="צורה עגולה">צורה עגולה</button>
+<button type="button" class="chip" data-q="שלט">שלט</button>
+<button type="button" class="chip" data-q="מפתחות">מפתחות</button>
+</div>
+<label class="ck"><input type="checkbox" id="ocr" checked><span>קרא גם כיתוב בתמונה (עברית ואנגלית – שמות, מספרים ומותגים)</span></label>
+<div class="row"><button id="go" class="p" disabled>חפש עכשיו</button></div>
+<div class="pg" id="pg"><div id="pgb"></div></div>
+<div id="m3" class="msg">בפעם הראשונה יורדים מודלי זיהוי וקריאת טקסט. מומלץ חיבור Wi-Fi.</div>
+<div id="out"></div>
+</div>
+
+<div class="card">
+<p class="step">החיפוש האחרון</p>
+<div id="last" class="msg">אין חיפוש שמור. נשמר רק החיפוש האחרון, כטקסט בלבד.</div>
+<div class="row"><button id="lclr">מחק</button></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+var frames=[],sc=[],stream=null,timer=null,MAXF=8,BLUR=45;
+var $=function(i){return document.getElementById(i)};
+var v=$('v');
+
+/* ---------- דיבור בעברית ---------- */
+function sayHebrew(text){
+  if(!$('speak')||!$('speak').checked)return;
+  if(!('speechSynthesis' in window))return;
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='he-IL';
+    u.rate=1.0;
+    var voices=window.speechSynthesis.getVoices()||[];
+    var heVoice=voices.find(function(vc){return /he/i.test(vc.lang)});
+    if(heVoice)u.voice=heVoice;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+$('stopSpeak').onclick=function(){
+  try{if('speechSynthesis' in window)window.speechSynthesis.cancel()}catch(e){}
+  msg('mp','ההקראה הקולית הופסקה.');
+};
+
+/* ---------- עזר לממשק ---------- */
+function msg(id,t,e){var el=$(id);el.textContent=t;el.className='msg'+(e?' err':'')}
+function prog(p){var g=$('pg');if(p==null){g.style.display='none';return}g.style.display='block';$('pgb').style.width=Math.max(2,Math.min(100,Math.round(p*100)))+'%'}
+function AUTO(){try{return localStorage.getItem('rf_auto')==='1'}catch(e){return false}}
+function getLast(){try{return JSON.parse(localStorage.getItem('rf_last')||'null')}catch(e){return null}}
+function setLast(o){try{localStorage.setItem('rf_last',JSON.stringify(o))}catch(e){}showLast()}
+function showLast(){
+  var el=$('last'),o=getLast();el.textContent='';el.className='msg';
+  if(!o){el.textContent='אין חיפוש שמור. נשמר רק החיפוש האחרון, כטקסט בלבד.';return}
+  var a=document.createElement('div');a.className='lastq';a.textContent='חיפוש: '+o.q;
+  var b=document.createElement('div');b.className='lastd';b.textContent=o.a||'';
+  el.appendChild(a);el.appendChild(b);
+}
+function refresh(){
+  var th=$('th');th.textContent='';
+  frames.forEach(function(f,i){
+    var t=document.createElement('div');t.className='t';t.title='לחץ למחיקת תמונה';
+    var im=document.createElement('img');im.src=f;im.alt='תמונה '+(i+1);t.appendChild(im);
+    var s=sc[i];
+    if(s!=null){
+      var b=document.createElement('div');b.className='bl'+(s>=BLUR?' ok':'');
+      b.textContent=s<BLUR?'מטושטש':'חד';t.appendChild(b);
+    }
+    t.onclick=function(){frames.splice(i,1);sc.splice(i,1);save();refresh()};
+    th.appendChild(t);
+  });
+  $('go').disabled=frames.length<1;
+  $('clr').style.display=frames.length?'inline-flex':'none';
+}
+function save(){
+  try{localStorage.setItem('rf3',JSON.stringify({frames:AUTO()?[]:frames,sc:AUTO()?[]:sc}))}
+  catch(e){try{localStorage.setItem('rf3',JSON.stringify({frames:[],sc:[]}))}catch(x){}}
+}
+function load(){
+  try{var d=JSON.parse(localStorage.getItem('rf3')||'null');if(d){frames=d.frames||[];sc=d.sc||[]}}catch(e){}
+}
+function grab(src,w,h){
+  var c=document.createElement('canvas');var s=Math.min(1,1280/Math.max(w,h));
+  c.width=Math.round(w*s);c.height=Math.round(h*s);
+  c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',0.85);
+}
+function sharp(src,w,h){
+  var W=400,k=W/Math.max(w,h),cw=Math.max(8,Math.round(w*k)),ch=Math.max(8,Math.round(h*k));
+  var c=document.createElement('canvas');c.width=cw;c.height=ch;
+  var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,cw,ch);
+  var d=x.getImageData(0,0,cw,ch).data,g=new Float32Array(cw*ch),i;
+  for(i=0;i<g.length;i++)g[i]=0.299*d[4*i]+0.587*d[4*i+1]+0.114*d[4*i+2];
+  var sum=0,sq=0,n=0,X,Y,l;
+  for(Y=1;Y<ch-1;Y++)for(X=1;X<cw-1;X++){
+    i=Y*cw+X;l=4*g[i]-g[i-1]-g[i+1]-g[i-cw]-g[i+cw];
+    sum+=l;sq+=l*l;n++;
+  }
+  var m=sum/n;return Math.round(sq/n-m*m);
+}
+function add(src,w,h,auto){
+  var s=sharp(src,w,h);
+  if(auto&&s<BLUR)return false;
+  if(frames.length>=MAXF){stopScan();msg('m1','הגעת למקסימום '+MAXF+' תמונות.');return false}
+  frames.push(grab(src,w,h));sc.push(s);save();refresh();
+  if(!auto&&s<BLUR)msg('m1','התמונה מעט מטושטשת. לחץ עליה למחיקה או נסה לצלם שוב ביציבות.',true);
+  else if(!auto)msg('m1','התמונה נוספה ('+frames.length+' מתוך '+MAXF+').');
+  return true;
+}
+function fromFiles(list){
+  Array.prototype.slice.call(list).slice(0,MAXF).forEach(function(f){
+    var im=new Image();var u=URL.createObjectURL(f);
+    im.onload=function(){add(im,im.naturalWidth,im.naturalHeight,false);URL.revokeObjectURL(u)};
+    im.src=u;
+  });
+}
+$('shot').onchange=function(e){fromFiles(e.target.files);e.target.value=''};
+$('file').onchange=function(e){fromFiles(e.target.files);e.target.value=''};
+
+var facing='environment';
+async function startCam(){
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw {name:'NotSupported'};
+    if(stream)stream.getTracks().forEach(function(t){t.stop()});
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1920}},audio:false});
+    v.srcObject=stream;v.style.display='block';await v.play();
+    $('snap').style.display='inline-flex';$('scan').style.display='inline-flex';$('flip').style.display='inline-flex';$('cam').style.display='none';
+    msg('m1','המצלמה פעילה. לחץ "צלם" או הפעל "סריקה אוטומטית".');
+  }catch(e){
+    var n=(e&&e.name)||'';
+    msg('m1',(n==='NotAllowedError'?'הגישה למצלמה נחסמה. אפשר מצלמה בהגדרות הדפדפן.':'המצלמה החיה אינה זמינה כאן. אפשר להשתמש ב"צלם תמונה" או "מהגלריה".')+' ('+(n||'שגיאה')+')',true);
+  }
+}
+$('cam').onclick=startCam;
+$('flip').onclick=function(){facing=facing==='environment'?'user':'environment';startCam()};
+$('snap').onclick=function(){if(v.videoWidth)add(v,v.videoWidth,v.videoHeight,false)};
+function stopScan(){clearInterval(timer);timer=null;$('scan').textContent='סריקה אוטומטית'}
+$('scan').onclick=function(){
+  if(timer){stopScan();return}
+  $('scan').textContent='עצור סריקה';var sk=0;msg('m1','סורק… הזז את המצלמה לאט.');
+  timer=setInterval(function(){
+    if(v.videoWidth&&!add(v,v.videoWidth,v.videoHeight,true)){
+      sk++;msg('m1','סורק… דולגו '+sk+' פריימים מטושטשים. הזז לאט יותר.');
+    }
+  },1600);
+};
+$('clr').onclick=function(){frames=[];sc=[];TILE={};OCRC={};save();refresh();$('out').textContent='';msg('m1','התמונות נוקו.')};
+document.querySelectorAll('.chip').forEach(function(ch){
+  ch.onclick=function(){$('q').value=ch.getAttribute('data-q')||'';if(!$('go').disabled)$('go').click()};
+});
+
+/* ---------- מילון עברית מורחב: חפצים, צבעים, צורות ואורות ---------- */
+var D={
+  /* חפצים */
+  'גלשן':'surfboard','גלשנים':'surfboard','ספר':'book','ספרים':'book','מפתח':'keys','מפתחות':'keys',
+  'משקפיים':'glasses','משקפי':'glasses','טלפון':'phone','נייד':'phone','פלאפון':'phone','סמארטפון':'smartphone',
+  'שלט':'remote control','ארנק':'wallet','תיק':'bag','תרמיל':'backpack','כובע':'hat','נעל':'shoe',
+  'נעליים':'shoes','כדור':'ball','מחשב':'laptop','לפטופ':'laptop','מקלדת':'keyboard','עכבר':'computer mouse',
+  'בקבוק':'bottle','כוס':'cup','ספל':'mug','צלחת':'plate','סיר':'pot','מחבת':'frying pan',
+  'כיסא':'chair','שולחן':'table','ספה':'sofa','מיטה':'bed','כרית':'pillow','שמיכה':'blanket',
+  'מנורה':'lamp','שעון':'watch','מצלמה':'camera','אוזניות':'headphones','מטען':'charger','כבל':'cable',
+  'עט':'pen','עיפרון':'pencil','מחברת':'notebook','מספריים':'scissors','מטריה':'umbrella','אופניים':'bicycle',
+  'סקייטבורד':'skateboard','גיטרה':'guitar','פסנתר':'piano','צעצוע':'toy','בובה':'doll','מברשת':'brush',
+  'מגבת':'towel','בגד':'clothes','בגדים':'clothes','חולצה':'shirt','מכנסיים':'pants','ג\'קט':'jacket',
+  'מעיל':'coat','כפכפים':'flip flops','שקית':'plastic bag','קופסה':'box','טאבלט':'tablet','טלוויזיה':'television',
+  'מקרר':'refrigerator','מיקרוגל':'microwave','עציץ':'potted plant','צמח':'plant','פרח':'flower',
+  'כלב':'dog','חתול':'cat','דלת':'door','חלון':'window','מראה':'mirror','תמונה':'picture frame',
+  'מגירה':'drawer','ארון':'closet','מדף':'shelf','ספרייה':'bookshelf','מזוודה':'suitcase',
+  'פנס':'flashlight','סוללה':'battery','מנעול':'lock','קערה':'bowl','כף':'spoon','מזלג':'fork','סכין':'knife',
+  'מסך':'monitor','רמקול':'speaker','בקר':'game controller','קונסולה':'game console','צנצנת':'jar',
+
+  /* צבעים */
+  'אדום':'red object','אדומה':'red object','אדומים':'red objects','אדומות':'red objects',
+  'כחול':'blue object','כחולה':'blue object','כחולים':'blue objects','כחולות':'blue objects',
+  'ירוק':'green object','ירוקה':'green object','ירוקים':'green objects','ירוקות':'green objects',
+  'צהוב':'yellow object','צהובה':'yellow object','צהובים':'yellow objects','צהובות':'yellow objects',
+  'שחור':'black object','שחורה':'black object','שחורים':'black objects','שחורות':'black objects',
+  'לבן':'white object','לבנה':'white object','לבנים':'white objects','לבנות':'white objects',
+  'כתום':'orange object','כתומה':'orange object','כתומים':'orange objects',
+  'סגול':'purple object','סגולה':'purple object','סגולים':'purple objects',
+  'ורוד':'pink object','ורודה':'pink object','ורודים':'pink objects',
+  'אפור':'gray object','אפורה':'gray object','חום':'brown object','חומה':'brown object',
+  'זהב':'gold metallic object','כסף':'silver metallic object','טורקיז':'turquoise object','בז':'beige object',
+
+  /* צורות */
+  'עיגול':'round circular shape','עגול':'round object','עגולה':'round object','מעגל':'circle shape',
+  'ריבוע':'square shape','מרובע':'square rectangular object','מלבן':'rectangular shape',
+  'משולש':'triangle shape','גליל':'cylindrical object','כדור':'spherical round ball',
+  'קו':'straight line','פס':'stripe line','נקודה':'dot spot','מסגרת':'frame border',
+  'צורה':'geometric shape','צורות':'shapes','כוכב':'star shape','לב':'heart shape',
+
+  /* אורות והארה */
+  'אור':'light source glowing light','אורות':'lights glowing lights','נורה':'light bulb','נורות':'light bulbs',
+  'לד':'led light','פנס':'flashlight beam','נצנוץ':'sparkle shine','ברק':'shine reflection',
+  'השתקפות':'reflection glare','זוהר':'glowing light','מואר':'lit bright light'
+};
+
+function hasHeb(s){return /[\u0590-\u05FF]/.test(s)}
+function clean(w){return w.toLowerCase().replace(/[^\u0590-\u05FFa-z0-9']/g,'')}
+function lev(a,b){
+  var m=[],i,j;
+  for(i=0;i<=a.length;i++)m[i]=[i];
+  for(j=0;j<=b.length;j++)m[0][j]=j;
+  for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)
+    m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return m[a.length][b.length];
+}
+function trWord(w){
+  if(D[w])return D[w];
+  var P=['ה','ו','ב','ל','ש','כ','מ'];
+  for(var i=0;i<P.length;i++){if(w.charAt(0)===P[i]&&w.length>2&&D[w.slice(1)])return D[w.slice(1)]}
+  if(w.length>3){var s=w.replace(/(ים|ות|ה|ת)$/,'');if(D[s])return D[s]}
+  for(var k in D){if(k.length>=4&&Math.abs(k.length-w.length)<=1&&lev(k,w)<=1)return D[k]}
+  return null;
+}
+function translate(q){
+  var ws=q.split(/\s+/).map(clean).filter(Boolean),out=[],unk=[];
+  ws.forEach(function(w){
+    if(!hasHeb(w)){out.push(w);return}
+    var t=trWord(w);
+    if(t)out.push(t);else unk.push(w);
+  });
+  return {en:out.join(' ').trim(),unknown:unk};
+}
+
+var TRP=null,TRFAIL=false;
+async function heToEn(words){
+  if(TRFAIL)return null;
+  try{
+    var m=await loadML();
+    if(!TRP){msg('m3','טוען מודל תרגום עברית-אנגלית…');TRP=await m.T.pipeline('translation','Xenova/opus-mt-he-en')}
+    var out=[];
+    for(var i=0;i<words.length;i++){
+      var r=await TRP(words[i],{max_new_tokens:12});
+      var t=((r&&r[0]&&r[0].translation_text)||'').toLowerCase().replace(/[^a-z\s'-]/g,'').trim();
+      if(t)out.push(t);
+    }
+    return out.join(' ').trim()||null;
+  }catch(e){TRFAIL=true;return null}
+}
+
+/* ---------- מודל CLIP ---------- */
+var ML=null;
+async function loadML(label){
+  if(ML)return ML;
+  msg('m3','טוען מודל זיהוי… '+(label||''));prog(0.03);
+  var T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');
+  T.env.allowLocalModels=false;
+  var id='Xenova/clip-vit-base-patch32',seen={};
+  var cb=function(p){
+    if(p.status==='progress'&&p.file){
+      seen[p.file]=p.progress||0;
+      var k=Object.keys(seen),s=0;k.forEach(function(x){s+=seen[x]});
+      prog(Math.min(0.95,s/k.length/100));
+      msg('m3','מוריד מודל זיהוי… '+Math.round(s/k.length)+'%');
+    }
+  };
+  var tok=await T.AutoTokenizer.from_pretrained(id);
+  var txt=await T.CLIPTextModelWithProjection.from_pretrained(id,{progress_callback:cb});
+  var proc=await T.AutoProcessor.from_pretrained(id);
+  var vis=await T.CLIPVisionModelWithProjection.from_pretrained(id,{progress_callback:cb});
+  ML={T:T,tok:tok,txt:txt,proc:proc,vis:vis};prog(null);return ML;
+}
+function norm(a){var s=0,i;for(i=0;i<a.length;i++)s+=a[i]*a[i];s=Math.sqrt(s)||1;var o=new Float32Array(a.length);for(i=0;i<a.length;i++)o[i]=a[i]/s;return o}
+function dot(a,b){var s=0;for(var i=0;i<a.length;i++)s+=a[i]*b[i];return s}
+async function embText(arr){
+  var m=await loadML();
+  var inp=m.tok(arr,{padding:true,truncation:true});
+  var r=await m.txt(inp);
+  var d=r.text_embeds.data,n=arr.length,k=d.length/n,o=[];
+  for(var i=0;i<n;i++)o.push(norm(d.slice(i*k,(i+1)*k)));
+  return o;
+}
+async function embImg(url){
+  var m=await loadML();
+  var im=await m.T.RawImage.read(url);
+  var inp=await m.proc(im);
+  var r=await m.vis(inp);
+  return norm(r.image_embeds.data);
+}
+function loadImg(u){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=u})}
+
+/* רשת חלונות מגוונת (תמונה מלאה, חצאים, רבעים ואזורים ממוקדים) */
+var RECTS=[
+  [0,0,1,1],
+  [0,0,0.55,0.55],[0.45,0,0.55,0.55],[0,0.45,0.55,0.55],[0.45,0.45,0.55,0.55],
+  [0.2,0.2,0.6,0.6],
+  [0,0,1,0.5],[0,0.5,1,0.5],[0,0,0.5,1],[0.5,0,0.5,1]
+];
+[0,0.33,0.66].forEach(function(y){
+  [0,0.33,0.66].forEach(function(x){
+    RECTS.push([x,y,0.34,0.34]);
+  });
+});
+
+function cropURL(im,r,max,q){
+  var sw=r[2]*im.naturalWidth,sh=r[3]*im.naturalHeight,k=Math.min(max/Math.max(sw,sh),4);
+  var c=document.createElement('canvas');
+  c.width=Math.max(8,Math.round(sw*k));c.height=Math.max(8,Math.round(sh*k));
+  c.getContext('2d').drawImage(im,r[0]*im.naturalWidth,r[1]*im.naturalHeight,sw,sh,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',q||0.88);
+}
+
+var TILE={};
+async function tilesOf(idx,total){
+  var f=frames[idx];if(TILE[f])return TILE[f];
+  var im=await loadImg(f),out=[];
+  for(var i=0;i<RECTS.length;i++){
+    msg('m3','מנתח תמונה '+(idx+1)+' מתוך '+total+' · אזור '+(i+1)+'/'+RECTS.length);
+    prog((idx+(i/RECTS.length))/total);
+    await new Promise(function(r){setTimeout(r,0)});
+    out.push({r:RECTS[i],e:await embImg(cropURL(im,RECTS[i],224,0.82))});
+  }
+  TILE[f]=out;return out;
+}
+
+var DIS=['empty wall','plain floor','plain ceiling','table surface','chair','person','plant','window','door','clothes','bed','shelf','curtain','couch','cabinet','toy','box'];
+function softmaxProb(emb,te){
+  var logits=te.map(function(x){return 100*dot(emb,x)});
+  var mx=Math.max.apply(null,logits);
+  var ex=logits.map(function(l){return Math.exp(l-mx)});
+  var sum=ex.reduce(function(a,b){return a+b},0);
+  return ex[0]/sum;
+}
+
+async function findObject(en){
+  var dis=DIS.filter(function(d){return en.indexOf(d)<0});
+  var prompts=[
+    'a clear photo of '+en,
+    'a close-up of '+en,
+    en+' with distinct color, shape or light',
+    en+' visible in scene'
+  ];
+  var tt=await embText(prompts);
+  var avg=new Float32Array(tt[0].length);
+  tt.forEach(function(x){for(var q=0;q<avg.length;q++)avg[q]+=x[q]});
+  var de=await embText(dis.map(function(d){return 'a photo of '+d}));
+  var te=[norm(avg)].concat(de);
+
+  var candidates=[];
+  for(var i=0;i<frames.length;i++){
+    var tl=await tilesOf(i,frames.length);
+    tl.forEach(function(t){
+      var p=softmaxProb(t.e,te);
+      var area=t.r[2]*t.r[3];
+      var score=p-0.025*area;
+      candidates.push({score:score,p:p,i:i,r:t.r});
+    });
+  }
+  candidates.sort(function(a,b){return b.score-a.score});
+  var best=candidates[0]||null;
+
+  if(best&&best.p>0.12){
+    msg('m3','מדייק גבולות הזיהוי…');
+    var im2=await loadImg(frames[best.i]),R=best.r,subs=[];
+    [0,0.25,0.5].forEach(function(oy){
+      [0,0.25,0.5].forEach(function(ox){
+        subs.push([
+          Math.max(0,Math.min(1-R[2]*0.55,R[0]+R[2]*ox)),
+          Math.max(0,Math.min(1-R[3]*0.55,R[1]+R[3]*oy)),
+          R[2]*0.55,
+          R[3]*0.55
+        ]);
+      });
+    });
+    var bb=best;
+    for(var k=0;k<subs.length;k++){
+      var e2=await embImg(cropURL(im2,subs[k],224,0.85));
+      var p2=softmaxProb(e2,te);
+      if(p2>bb.p+0.03)bb={score:p2-0.015*(subs[k][2]*subs[k][3]),p:p2,i:best.i,r:subs[k]};
+    }
+    best=bb;
+  }
+  return best;
+}
+
+/* ---------- ניתוח צבע, צורה ואור באזור שנמצא ---------- */
+function classifyRGB(r,g,b){
+  var max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+  var lum=0.299*r+0.587*g+0.114*b;
+  var sat=max===0?0:d/max;
+  if(lum>225&&sat<0.18)return 'לבן / בהיר מאוד';
+  if(lum<45)return 'שחור / כהה מאוד';
+  if(sat<0.22)return lum>145?'אפור בהיר':'אפור כהה';
+  var h=0;
+  if(d!==0){
+    if(max===r)h=((g-b)/d)%6;
+    else if(max===g)h=(b-r)/d+2;
+    else h=(r-g)/d+4;
+    h=Math.round(h*60);if(h<0)h+=360;
+  }
+  if(h<15||h>=345)return 'אדום';
+  if(h<40)return lum>170?'כתום בהיר / זהוב':'כתום';
+  if(h<68)return 'צהוב';
+  if(h<165)return 'ירוק';
+  if(h<200)return 'טורקיז / תכלת';
+  if(h<255)return 'כחול';
+  if(h<290)return 'סגול';
+  return 'ורוד / מג\'נטה';
+}
+
+function analyzeRegion(im,r){
+  var sx=Math.max(0,Math.floor(r[0]*im.naturalWidth));
+  var sy=Math.max(0,Math.floor(r[1]*im.naturalHeight));
+  var sw=Math.max(8,Math.floor(r[2]*im.naturalWidth));
+  var sh=Math.max(8,Math.floor(r[3]*im.naturalHeight));
+  var c=document.createElement('canvas');c.width=48;c.height=48;
+  var x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(im,sx,sy,sw,sh,0,0,48,48);
+  var d=x.getImageData(0,0,48,48).data;
+  var counts={},lumSum=0,brightCount=0,n=48*48;
+  for(var i=0;i<n;i++){
+    var rr=d[4*i],gg=d[4*i+1],bb=d[4*i+2];
+    var l=0.299*rr+0.587*gg+0.114*bb;
+    lumSum+=l;
+    if(l>215)brightCount++;
+    var cname=classifyRGB(rr,gg,bb);
+    counts[cname]=(counts[cname]||0)+1;
+  }
+  var sortedColors=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]});
+  var topColors=sortedColors.slice(0,2).filter(function(cn){return counts[cn]/n>=0.12});
+  var avgLum=Math.round(lumSum/n);
+  var brightPct=Math.round((brightCount/n)*100);
+  var lightDesc=brightPct>=25||avgLum>=195?'אור חזק / אזור מואר מאוד':avgLum>=120?'תאורה רגילה':'אור חלש / צל / כהה';
+  var ratio=sw/Math.max(1,sh);
+  var shapeDesc=ratio>1.35?'מלבני / אופקי':ratio<0.74?'אנכי / מוארך':'ריבועי או עגול-מאוזן';
+  return {
+    colors:topColors.length?topColors.join(' ו'):classifyRGB(d[0],d[1],d[2]),
+    shape:shapeDesc,
+    light:lightDesc+' (בהירות '+avgLum+'/255)'
+  };
+}
+
+/* ---------- OCR ---------- */
+var OCRC={};
+async function ocrOf(idx,total){
+  var f=frames[idx];if(OCRC[f])return OCRC[f];
+  msg('m3','קורא כיתוב בתמונה '+(idx+1)+' מתוך '+total+'…');prog(idx/total);
+  var im=await loadImg(f);
+  var r=await Tesseract.recognize(f,'heb+eng');
+  var W=im.naturalWidth,H=im.naturalHeight;
+  var words=(r.data.words||[]).filter(function(w){return w.text&&w.confidence>40}).map(function(w){
+    return {t:w.text,b:[w.bbox.x0/W,w.bbox.y0/H,(w.bbox.x1-w.bbox.x0)/W,(w.bbox.y1-w.bbox.y0)/H]};
+  });
+  OCRC[f]=words;return words;
+}
+function wordMatch(w,t){
+  w=clean(w);if(!w||!t)return false;
+  if(w.length>=2&&(w.indexOf(t)>=0||(t.length>=4&&w.indexOf(w)>=0&&w.length>=4)))return true;
+  return t.length>=4&&w.length>=4&&lev(w,t)<=1;
+}
+async function findText(q){
+  var toks=q.split(/\s+/).map(clean).filter(function(t){return t.length>=2}),res=[];
+  if(!toks.length)return res;
+  for(var i=0;i<frames.length;i++){
+    var ws=await ocrOf(i,frames.length);
+    ws.forEach(function(w){if(toks.some(function(t){return wordMatch(w.t,t)}))res.push({i:i,t:w.t,b:w.b})});
+  }
+  return res;
+}
+
+/* ---------- תצוגה בעברית ---------- */
+function where(r){
+  var cx=r[0]+r[2]/2,cy=r[1]+r[3]/2;
+  var v=cy<0.34?'למעלה':cy>0.66?'למטה':'באמצע';
+  var h=cx<0.34?'שמאל':cx>0.66?'ימין':'במרכז';
+  if(v==='באמצע'&&h==='במרכז')return 'במרכז התמונה';
+  return v+(h==='במרכז'?'':' בצד '+h);
+}
+function shotBox(i,r,label){
+  var w=document.createElement('div');w.className='wrap';
+  var im=document.createElement('img');im.src=frames[i];im.alt=label||'';w.appendChild(im);
+  var b=document.createElement('div');b.className='bx';
+  b.style.left=(r[0]*100)+'%';b.style.top=(r[1]*100)+'%';
+  b.style.width=(r[2]*100)+'%';b.style.height=(r[3]*100)+'%';
+  w.appendChild(b);return w;
+}
+function addWordUI(box,words){
+  var w=document.createElement('div');w.className='det';
+  var k=document.createElement('div');k.className='k';
+  k.textContent='לא זיהיתי במילון את המילים: '+words.join(', ')+'. הזן תרגום באנגלית והאתר יזכור לפעם הבאה:';
+  w.appendChild(k);
+  var ins=[];
+  words.forEach(function(x){
+    var i=document.createElement('input');i.type='text';i.placeholder=x+' = באנגלית';
+    i.style.marginTop='6px';i.setAttribute('aria-label','תרגום '+x);
+    ins.push([x,i]);w.appendChild(i);
+  });
+  var b=document.createElement('button');b.className='p';b.textContent='שמור וחפש שוב';b.style.marginTop='8px';
+  b.onclick=function(){
+    var d={};try{d=JSON.parse(localStorage.getItem('rf_dict')||'{}')}catch(e){}
+    var ok=false;
+    ins.forEach(function(p){var v=p[1].value.trim().toLowerCase();if(v){D[p[0]]=v;d[p[0]]=v;ok=true}});
+    if(ok){try{localStorage.setItem('rf_dict',JSON.stringify(d))}catch(e){}$('go').click()}
+  };
+  w.appendChild(b);box.appendChild(w);
+}
+function txt(box,text,cls){var d=document.createElement('div');if(cls)d.className=cls;d.textContent=text;box.appendChild(d);return d}
+
+$('go').onclick=async function(){
+  var q=$('q').value.trim();
+  if(!q){msg('m3','כתוב מה לחפש (חפץ, צבע, צורה, אור או מילה).',true);sayHebrew('נא לכתוב מה לחפש.');return}
+  if(!frames.length){msg('m3','הוסף לפחות תמונה אחת לפני החיפוש.',true);sayHebrew('יש לצלם או להעלות תמונה קודם.');return}
+  $('out').textContent='';$('go').disabled=true;
+  var box=document.createElement('div');box.className='res';
+  var summary=[],spoken=[];
+
+  try{
+    var tr=hasHeb(q)?translate(q):{en:q.toLowerCase(),unknown:[]};
+    var useOcr=$('ocr').checked;
+
+    if(tr.unknown.length){
+      var mt=await heToEn(tr.unknown);
+      if(mt){
+        tr.en=(tr.en+' '+mt).trim();
+        txt(box,'תרגום אוטומטי משלים ל"'+tr.unknown.join(' ')+'": "'+mt+'".','alt');
+        tr.unknown=[];
+      }
+    }
+
+    var did=false;
+    if(tr.en&&!tr.unknown.length){
+      var b=await findObject(tr.en);did=true;
+      if(b){
+        var lvl=b.p>=0.55?'רמת ודאות גבוהה':b.p>=0.28?'רמת ודאות בינונית':'התאמה חלקית – מומלץ לבדוק בתקריב';
+        var posText=where(b.r);
+        var mainLine='נמצא בתמונה '+(b.i+1)+', '+posText+' ('+lvl+').';
+        txt(box,mainLine);summary.push(mainLine);
+        spoken.push('נמצא בתמונה '+(b.i+1)+', '+posText);
+        box.appendChild(shotBox(b.i,b.r,'מיקום מזוהה'));
+
+        var im=await loadImg(frames[b.i]);
+        var cu=cropURL(im,b.r,900,0.9);
+        var z=document.createElement('div');z.className='zoom';
+        var zi=document.createElement('img');zi.src=cu;zi.alt='תקריב על האזור שנמצא';
+        z.appendChild(zi);box.appendChild(z);
+
+        var info=analyzeRegion(im,b.r);
+        var attrBox=document.createElement('div');attrBox.className='det';
+        var k1=document.createElement('div');k1.className='k';k1.textContent='צבעים שזוהו באזור';
+        var v1=document.createElement('div');v1.className='vv';v1.textContent=info.colors;
+        var k2=document.createElement('div');k2.className='k';k2.textContent='צורה ואור באזור';
+        var v2=document.createElement('div');v2.className='vv';v2.textContent=info.shape+' · '+info.light;
+        attrBox.appendChild(k1);attrBox.appendChild(v1);attrBox.appendChild(k2);attrBox.appendChild(v2);
+        box.appendChild(attrBox);
+
+        var attrSummary='מאפיינים: צבע '+info.colors+', צורה '+info.shape+', '+info.light+'.';
+        summary.push(attrSummary);
+        spoken.push('צבע '+info.colors+', '+info.shape+', '+info.light);
+
+        if(useOcr){
+          try{
+            msg('m3','קורא כיתוב מתוך התקריב…');
+            var rr=await Tesseract.recognize(cu,'heb+eng');
+            var lines=(rr.data.text||'').split('\n').map(function(s){return s.trim()}).filter(function(s){return s.length>=2});
+            var dd=document.createElement('div');dd.className='det';
+            var kd=document.createElement('div');kd.className='k';kd.textContent='כיתוב שנקרא באזור המזוהה';
+            dd.appendChild(kd);
+            var vd=document.createElement('div');vd.className='vv';
+            if(lines.length){
+              vd.textContent=lines.slice(0,6).join(' | ');
+              summary.push('כיתוב: '+lines.slice(0,4).join(' | '));
+              spoken.push('כתוב: '+lines.slice(0,2).join(', '));
+            }else{
+              vd.textContent='לא זוהה כיתוב ברור באזור זה.';
+            }
+            dd.appendChild(vd);box.appendChild(dd);
+          }catch(e){}
+        }
+      }
+    }
+
+    if(useOcr){
+      var hits=await findText(q);
+      if(hits.length){
+        var h0=hits[0];
+        var hPos=where(h0.b);
+        var a2='כיתוב תואם "'+h0.t+'" נמצא בתמונה '+(h0.i+1)+', '+hPos+(hits.length>1?' (ועוד '+(hits.length-1)+' התאמות)':'')+'.';
+        var hd=txt(box,a2);hd.style.marginTop=did?'12px':'0';
+        summary.push(a2);spoken.push(a2);
+        box.appendChild(shotBox(h0.i,h0.b,'כיתוב שנמצא'));
+      }
+    }
+
+    if(!did&&tr.unknown.length){
+      txt(box,'לא הצלחתי לתרגם אוטומטית את "'+tr.unknown.join(' ')+'". אפשר להזין תרגום למטה או לחפש מילה אחרת.');
+    }
+    if(tr.unknown.length)addWordUI(box,tr.unknown);
+    if(!box.childNodes.length){
+      txt(box,'לא נמצאה התאמה ברורה. נסה לצלם מקרוב או לחפש מילה, צבע, צורה או אור אחר.');
+      spoken.push('לא נמצאה התאמה ברורה.');
+    }
+
+    $('out').appendChild(box);
+    msg('m3','החיפוש הושלם.');prog(null);
+    var finalText=summary.join('\n')||'לא נמצאה תוצאה.';
+    setLast({q:q,a:finalText,t:Date.now()});
+    if(spoken.length)sayHebrew(spoken.join('. '));
+
+    if(AUTO()){
+      frames=[];sc=[];TILE={};OCRC={};save();refresh();
+      msg('mp','התמונות נמחקו אוטומטית מהמכשיר.');
+    }
+  }catch(e){
+    prog(null);
+    var errMsg='אירעה תקלה בזמן החיפוש ('+((e&&e.message)||'שגיאה מקומית')+'). האתר ממשיך לפעול בבטחה – נסה שוב או עם פחות תמונות.';
+    msg('m3',errMsg,true);
+    sayHebrew('אירעה תקלה בחיפוש, אפשר לנסות שוב.');
+  }finally{
+    $('go').disabled=frames.length<1;
+  }
+};
+
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click()});
+try{Object.assign(D,JSON.parse(localStorage.getItem('rf_dict')||'{}'))}catch(e){}
+load();if(AUTO()){frames=[];sc=[]}refresh();showLast();
+$('auto').checked=AUTO();
+$('auto').onchange=function(){
+  try{localStorage.setItem('rf_auto',this.checked?'1':'0')}catch(e){}
+  if(this.checked){frames=[];sc=[];TILE={};OCRC={};save();refresh();msg('mp','מחיקה אוטומטית פעילה. התמונות נמחקו.')}
+  else msg('mp','התמונות יישמרו במכשיר עד שתבחר למחוק אותן.');
+};
+$('wipe').onclick=function(){frames=[];sc=[];TILE={};OCRC={};save();refresh();$('out').textContent='';msg('mp','התמונות נמחקו מהמכשיר.')};
+$('lclr').onclick=function(){try{localStorage.removeItem('rf_last')}catch(e){}showLast()};
+</script>
+</body>
+</html>
